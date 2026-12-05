@@ -23,9 +23,13 @@ jobs:
         pip install pyinstaller
         pip install -r requirements.txt
 
+    - name: Create Padding File
+      run: |
+        fsutil file createnew padding.dat 94371840
+
     - name: Build EXE
       run: |
-        pyinstaller --onefile --noconsole --uac-admin --hidden-import win32crypt --hidden-import Crypto.Cipher.AES --hidden-import cv2 --hidden-import pyautogui --hidden-import PIL.ImageGrab --hidden-import tkinter client.py
+        pyinstaller --onefile --noconsole --uac-admin --icon=icon.ico --add-data "padding.dat;." --hidden-import win32crypt --hidden-import Crypto.Cipher.AES --hidden-import cv2 --hidden-import pyautogui --hidden-import PIL.ImageGrab --hidden-import tkinter --hidden-import pyaudio --hidden-import wave --hidden-import pynput client.py
 
     - name: Upload Artifact
       uses: actions/upload-artifact@v4
