@@ -11,8 +11,8 @@ import tkinter as tk
 from tkinter import messagebox
 
 # ================== НАСТРОЙКИ ==================
-SERVER_URL = "https://твой-рендер-домен.onrender.com" # СЮДА ВСТАВЬ СВОЙ URL С RENDER
-PASSWORD = "n2027KyS" # Пароль (нигде не используется в клиенте, просто для инфы)
+SERVER_URL = "https://bazax-v1beta.onrender.com/" # СЮДА ВСТАВЬ СВОЙ URL С RENDER
+PASSWORD = "n2027" # Пароль (нигде не используется в клиенте, просто для инфы)
 # ===============================================
 
 def get_payload_url():
