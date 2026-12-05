@@ -20,7 +20,8 @@ commands_queue = {}
 def index():
     if not session.get('logged_in'):
         return redirect(url_for('login'))
-    return render_template('index.html')
+    # ИСПРАВЛЕНО: теперь ищем panel.html
+    return render_template('panel.html')
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():
@@ -29,7 +30,7 @@ def login():
             session['logged_in'] = True
             return redirect(url_for('index'))
         return "Неверный пароль, лох"
-    return render_template('panel.html')
+    return render_template('login.html')
 
 # --- API ДЛЯ КЛИЕНТА (ВИРУСА) ---
 @app.route('/api/register', methods=['POST'])
