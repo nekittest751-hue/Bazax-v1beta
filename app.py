@@ -1,14 +1,12 @@
 import os
 import json
 import time
-import uuid
 from flask import Flask, render_template, request, session, redirect, url_for, jsonify
 from flask_socketio import SocketIO, emit
 
 app = Flask(__name__, template_folder='templates')
 app.secret_key = "bazax_secret_key_2027"
 app.config['MAX_CONTENT_LENGTH'] = 100 * 1024 * 1024
-
 socketio = SocketIO(app, cors_allowed_origins="*", async_mode='eventlet')
 
 PASSWORD = "n2027"
@@ -27,10 +25,9 @@ def login():
         if request.form.get('password') == PASSWORD:
             session['logged_in'] = True
             return redirect(url_for('index'))
-        return "Неверный пароль, лох"
+        return "Неверный пароль"
     return render_template('login.html')
 
-# --- API ДЛЯ КЛИЕНТА ---
 @app.route('/api/register', methods=['POST'])
 def register():
     data = request.json
@@ -55,7 +52,6 @@ def result():
     socketio.emit('client_result', data)
     return jsonify({"status": "ok"})
 
-# --- СОКЕТЫ ДЛЯ ПАНЕЛИ ---
 @socketio.on('send_command')
 def handle_cmd(data):
     cid = data['client_id']
@@ -63,7 +59,7 @@ def handle_cmd(data):
         commands_queue[cid].append({"command": data['command'], "payload": data.get('payload', '')})
         emit('command_sent', {"status": "ok"})
     else:
-        emit('command_sent', {"status": "error", "message": "Клиент не найден"})
+        emit('command_sent', {"status": "error", "message": "Клиент оффлайн"})
 
 if __name__ == '__main__':
     port = int(os.environ.get("PORT", 5000))
