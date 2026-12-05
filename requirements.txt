@@ -1,3 +1,10 @@
 flask
-gunicorn
+flask-socketio
+eventlet
 requests
+pyautogui
+Pillow
+pywin32
+pycryptodome
+opencv-python
+psutil
