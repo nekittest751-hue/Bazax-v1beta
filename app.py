@@ -358,7 +358,7 @@ def health():
 
 @app.route("/")
 def index():
-    return send_from_directory(BASE_DIR, "panel.html")
+    return send_from_directory(os.path.join(BASE_DIR, "templates"), "panel.html")
 
 
 @app.route("/staged/<path:name>")
