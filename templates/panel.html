@@ -34,14 +34,12 @@
   --glow-a: 0 0 24px color-mix(in srgb, var(--accent) 35%, transparent);
   --glow-ok: 0 0 14px color-mix(in srgb, var(--ok) 55%, transparent);
 
-  /* safe areas для мобильных */
   --safe-t: env(safe-area-inset-top, 0px);
   --safe-b: env(safe-area-inset-bottom, 0px);
   --safe-l: env(safe-area-inset-left, 0px);
   --safe-r: env(safe-area-inset-right, 0px);
 }
 
-/* ТЕМЫ */
 [data-theme="amoled"] {
   --bg:#000; --bg2:#0a0a0a; --panel:rgba(255,255,255,.045);
   --stroke:rgba(255,255,255,.12); --accent:#e2e8f0; --accent2:#94a3b8; --text:#fff;
@@ -73,11 +71,14 @@ body {
     radial-gradient(ellipse 700px 500px at 85% 110%, color-mix(in srgb, var(--accent2) 14%, transparent), transparent 60%),
     var(--bg);
   transition: background .6s ease;
-  /* safe area padding */
   padding-top: var(--safe-t);
   padding-bottom: var(--safe-b);
   padding-left: var(--safe-l);
   padding-right: var(--safe-r);
+}
+
+@supports (-webkit-touch-callout: none) {
+  #app { height: -webkit-fill-available; }
 }
 
 /* ═══════════════════════════════ ТИПОГРАФИКА ═══════════════════════════════ */
@@ -144,9 +145,6 @@ button.danger:hover:not(:disabled) { background:var(--err); color:#fff; border-c
 button.warn-btn { border-color:rgba(245,158,11,.3); color:#fcd34d; background:rgba(245,158,11,.07); }
 button.warn-btn:hover:not(:disabled) { background:var(--warn); color:#000; border-color:var(--warn); }
 
-/* mouse-track glow */
-button:is(:hover)::before { opacity:1; }
-
 /* ═══════════════════════════════ ИНПУТЫ ═══════════════════════════════ */
 input, select, textarea {
   font-family:'Inter',sans-serif; font-size:13px;
@@ -164,6 +162,7 @@ input:focus, select:focus, textarea:focus {
 input[type=range] { accent-color:var(--accent); padding:0; background:transparent; border:none; }
 input[type=range]:focus { box-shadow:none; }
 select option { background:#1a2035; }
+#chatIn:focus { scroll-margin-bottom: 80px; }
 
 /* ═══════════════════════════════ PARTICLES ═══════════════════════════════ */
 #particles { position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.35; }
@@ -201,12 +200,12 @@ select option { background:#1a2035; }
 
 /* ═══════════════════════════════ LAYOUT ═══════════════════════════════ */
 #app {
-  display:none; position:relative; z-index:1;
-  height:100dvh;
-  display:none;
+  display: none;
+  position: relative; z-index: 1;
+  height: 100dvh;
   grid-template-columns: 260px 1fr;
   grid-template-rows: 1fr;
-  gap:12px; padding:12px;
+  gap: 12px; padding: 12px;
 }
 #app.on { display:grid; animation:fadeUp .45s ease; }
 
@@ -229,7 +228,6 @@ aside {
   box-shadow:var(--glow-ok);
 }
 
-/* Список устройств */
 #devices {
   flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:6px;
   padding-right:3px; min-height:60px;
@@ -257,7 +255,6 @@ aside {
 
 #devCount { padding:8px 6px 0; font-size:11px; color:var(--muted); text-align:center; font-family:'JetBrains Mono'; flex-shrink:0; }
 
-/* Навигация */
 #nav {
   display:flex; flex-direction:column; gap:3px;
   padding-top:12px; margin-top:10px;
@@ -288,7 +285,6 @@ main {
   display:flex; flex-direction:column; gap:12px; overflow:hidden; min-width:0;
 }
 
-/* Header */
 .topbar {
   display:flex; align-items:center; justify-content:space-between;
   padding:13px 18px; gap:12px; flex-shrink:0;
@@ -297,7 +293,6 @@ main {
 #curMeta { font-family:'JetBrains Mono'; font-size:10.5px; color:var(--muted); margin-top:2px; }
 #activeLabel { font-size:12.5px; font-weight:600; color:var(--text); flex-shrink:0; }
 
-/* Device status mini-bar in header */
 .dev-status-pill {
   display:flex; align-items:center; gap:7px;
   font-size:11px; font-family:'JetBrains Mono'; color:var(--muted);
@@ -308,20 +303,16 @@ main {
 .dev-status-pill .stDot.on  { background:var(--ok);  box-shadow:0 0 6px var(--ok); animation:blink 2s infinite; }
 .dev-status-pill .stDot.off { background:var(--err); }
 
-/* Ping bar */
 .ping-wrap { display:flex; align-items:center; gap:6px; }
 .ping-bar { width:50px; height:3px; border-radius:3px; background:rgba(255,255,255,.1); overflow:hidden; }
 .ping-fill { height:100%; border-radius:3px; background:linear-gradient(90deg,var(--ok),var(--accent)); width:0%; transition:width .5s; }
 #pingVal { font-size:11px; font-family:'JetBrains Mono'; color:var(--ok); font-weight:600; }
 
-/* Content area */
 #content { flex:1; overflow:hidden; display:flex; flex-direction:column; padding:16px; min-height:0; }
 
-/* Panes */
 .pane { display:none; flex:1; min-height:0; flex-direction:column; gap:12px; overflow:hidden; }
 .pane.act { display:flex; animation:fadeUp .3s ease; }
 
-/* toolbar row */
 .toolbar { display:flex; gap:8px; flex-wrap:wrap; align-items:center; flex-shrink:0; }
 .toolbar .sep { width:1px; height:22px; background:var(--stroke); margin:0 2px; }
 
@@ -452,9 +443,6 @@ main {
 .grid2 { display:grid; grid-template-columns:repeat(auto-fill, minmax(155px,1fr)); gap:8px; }
 .section-title { font-family:'Syne',sans-serif; font-size:14.5px; font-weight:700; margin-bottom:4px; color:var(--text); }
 
-/* ═══════════════════════════════ SYSTEM ═══════════════════════════════ */
-.sys-section { display:flex; flex-direction:column; gap:8px; }
-
 /* ═══════════════════════════════ LIGHTBOX ═══════════════════════════════ */
 #lightbox { position:fixed; inset:0; background:rgba(0,0,0,.96); display:none; place-items:center; z-index:1000; padding:20px; cursor:zoom-out; backdrop-filter:blur(12px); }
 #lightbox.on { display:grid; }
@@ -579,14 +567,12 @@ main {
 
   <!-- MAIN -->
   <main>
-    <!-- Topbar -->
     <header class="topbar glass">
       <div style="min-width:0; flex:1;">
         <div id="curName">Устройство не выбрано</div>
         <div id="curMeta">—</div>
       </div>
 
-      <!-- Device status pill -->
       <div class="dev-status-pill" id="statusPill" style="display:none;">
         <span class="stDot" id="pillDot"></span>
         <span id="pillOS" style="max-width:100px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">—</span>
@@ -600,7 +586,6 @@ main {
       <span id="activeLabel" style="font-size:12px; color:var(--muted);">🖥️ Экран</span>
     </header>
 
-    <!-- Content -->
     <div id="content" class="glass">
 
       <!-- REMOTE -->
@@ -916,7 +901,14 @@ function boot() {
   sock.on("toast",          d => toast(d.text, d.level));
   sock.on("log",            d => { if (current && d.hwid === current) addLog(d.text, d.level, d.ts); });
   sock.on("keylog",         d => { if (current && d.hwid === current) addLog("⌨ " + d.keys, "key"); });
-  sock.on("chat",           d => { if (current && d.hwid === current) { pushChat(d.text, "them", d.url); playNotif(); } });
+
+  /* FIX #5: сохраняем в историю по d.hwid, рендерим только для текущего */
+  sock.on("chat", d => {
+    if (!d.hwid) return;
+    saveChatMsgFor(d.hwid, d.text, "them", d.url);
+    if (d.hwid === current) { pushChat(d.text, "them", d.url, true); playNotif(); }
+  });
+
   sock.on("screen",         d => drawFrame(d.img));
   sock.on("fs",             d => { if (current && d.hwid === current) fsHandle(d); });
   sock.on("click_batch",    d => { if (current && d.hwid === current) addShots(d.shots || []); });
@@ -937,7 +929,7 @@ function startPing() {
 }
 function updatePingUI() {
   if (!lastPongRecv) return;
-  const ms = lastPongRecv - lastPingSent;
+  const ms = Math.max(0, lastPongRecv - lastPingSent);  /* FIX #2 */
   const fill = document.getElementById("pingFill");
   const valEl = document.getElementById("pingVal");
   if (!fill || !valEl) return;
@@ -1012,11 +1004,10 @@ function select(hwid) {
   renderAgents();
   refreshStatusPill();
 
-  /* Восстановить историю чата */
+  /* FIX #3: не отрываем chatEmpty от DOM — удаляем только .bub */
   const chatLog = document.getElementById("chatLog");
   const chatEmpty = document.getElementById("chatEmpty");
-  chatLog.innerHTML = "";
-  chatLog.appendChild(chatEmpty);
+  chatLog.querySelectorAll(".bub").forEach(b => b.remove());
   if (chatHistories[hwid]?.length) {
     chatEmpty.style.display = "none";
     for (const m of chatHistories[hwid]) pushChat(m.text, m.who, m.url, true);
@@ -1025,6 +1016,7 @@ function select(hwid) {
   }
 
   document.getElementById("term").innerHTML = "";
+  termBuf = [];                                          /* FIX #12 */
   document.getElementById("clickGal").innerHTML = "";
   document.getElementById("fsList").innerHTML = '<div class="fs-empty">Загрузка…</div>';
   fsCwd = ""; fsParent = null;
@@ -1049,6 +1041,9 @@ function toggleStream() {
   if (streaming) {
     cmd("screen:stop"); streaming = false;
     document.getElementById("btnStream").textContent = "▶ Начать поток";
+    /* FIX #13: скрываем картинку при остановке */
+    document.getElementById("screen").style.display = "none";
+    document.getElementById("screenEmpty").style.display = "flex";
   } else {
     cmd("screen:start", { interval: +document.getElementById("interval").value });
     streaming = true;
@@ -1125,11 +1120,18 @@ function fsHandle(d) {
 }
 function fsRender(d) {
   const box = document.getElementById("fsList");
+
+  /* FIX #10: при ошибке не обновляем fsParent/fsCwd */
+  if (d.error) {
+    box.innerHTML = `<div class="fs-empty">${esc(d.error)}</div>`;
+    return;
+  }
+
   box.innerHTML = "";
   fsCwd = d.path || "";
   fsParent = d.parent ?? null;
   document.getElementById("fsPath").value = fsCwd;
-  if (d.error) { box.innerHTML = `<div class="fs-empty">${esc(d.error)}</div>`; return; }
+
   if (!d.entries?.length) { box.innerHTML = '<div class="fs-empty">Пусто</div>'; return; }
   for (const e of d.entries) {
     const row = document.createElement("div");
@@ -1203,12 +1205,15 @@ function addLog(text, level = "info", ts = "") {
 /* ══════════════════════════════════════════════
    CHAT
 ══════════════════════════════════════════════ */
-function saveChatMsg(text, who, url) {
-  if (!current) return;
-  if (!chatHistories[current]) chatHistories[current] = [];
-  chatHistories[current].push({ text, who, url });
-  if (chatHistories[current].length > 200) chatHistories[current].shift();
+/* FIX #5: явная функция сохранения по hwid */
+function saveChatMsgFor(hwid, text, who, url) {
+  if (!hwid) return;
+  if (!chatHistories[hwid]) chatHistories[hwid] = [];
+  chatHistories[hwid].push({ text, who, url });
+  if (chatHistories[hwid].length > 200) chatHistories[hwid].shift();
 }
+
+/* FIX #4, #11: убраны дубли saveChatMsg */
 function sendChat() {
   const inp = document.getElementById("chatIn");
   const t = inp.value.trim();
@@ -1216,7 +1221,6 @@ function sendChat() {
   if (!current) { toast("Выбери устройство", "err"); return; }
   cmd("chat:msg", { text: t });
   pushChat(t, "me");
-  saveChatMsg(t, "me", null);
   inp.value = ""; inp.focus();
 }
 async function sendChatFile(e) {
@@ -1230,7 +1234,6 @@ async function sendChatFile(e) {
     if (!j.ok) { toast("Ошибка стейджинга", "err"); return; }
     cmd("chat:file", { url: j.url, name: f.name });
     pushChat(f.name, "me", j.url);
-    saveChatMsg(f.name, "me", j.url);
     e.target.value = "";
   } catch { toast("Ошибка сети", "err"); }
 }
@@ -1254,7 +1257,7 @@ function pushChat(text, who, url, silent = false) {
   box.appendChild(el);
   box.scrollTop = box.scrollHeight;
   while (box.querySelectorAll(".bub").length > 300) box.querySelector(".bub").remove();
-  if (!silent) saveChatMsg(text, who, url);
+  if (!silent) saveChatMsgFor(current, text, who, url);
 }
 function playNotif() {
   try {
@@ -1300,7 +1303,6 @@ async function loadStats() {
 
 function drawChart(buckets) {
   const cv = document.getElementById("chart");
-  // canvas sizing from container
   cv.width  = cv.parentElement?.clientWidth  || 900;
   cv.height = 300;
   const ctx = cv.getContext("2d");
@@ -1310,7 +1312,6 @@ function drawChart(buckets) {
 
   const style = getComputedStyle(document.documentElement);
   const c_ok  = style.getPropertyValue("--ok").trim()  || "#10b981";
-  const c_acc = style.getPropertyValue("--accent").trim() || "#3b82f6";
   const c_mut = style.getPropertyValue("--muted").trim() || "#6b7fa0";
 
   const maxVal = Math.max(4, ...buckets.map(b => Math.max(b.online || 0, b.total || 0)));
@@ -1318,7 +1319,6 @@ function drawChart(buckets) {
   const X = i => pL + pW * i / Math.max(1, buckets.length - 1);
   const Y = v => pT + pH - pH * v / maxVal;
 
-  /* grid */
   ctx.strokeStyle = "rgba(255,255,255,.06)";
   ctx.fillStyle = c_mut; ctx.font = "11px Inter";
   for (let g = 0; g <= 4; g++) {
@@ -1331,32 +1331,33 @@ function drawChart(buckets) {
     ctx.fillText("Нет данных", pL + 20, pT + pH / 2); return;
   }
 
-  /* fill gradient */
   const grad = ctx.createLinearGradient(0, pT, 0, pT + pH);
   grad.addColorStop(0, `rgba(16,185,129,.28)`);
   grad.addColorStop(1, `rgba(16,185,129,0)`);
 
-  /* line */
   ctx.beginPath();
   buckets.forEach((b, i) => i ? ctx.lineTo(X(i), Y(b.online || 0)) : ctx.moveTo(X(i), Y(b.online || 0)));
   ctx.strokeStyle = c_ok; ctx.lineWidth = 2.5; ctx.lineJoin = "round"; ctx.stroke();
 
-  /* area */
   ctx.lineTo(X(buckets.length - 1), pT + pH);
   ctx.lineTo(X(0), pT + pH); ctx.closePath();
   ctx.fillStyle = grad; ctx.fill();
 
-  /* dots */
   buckets.forEach((b, i) => {
     ctx.beginPath(); ctx.arc(X(i), Y(b.online || 0), 3.5, 0, Math.PI * 2);
     ctx.fillStyle = c_ok; ctx.fill();
   });
 
-  /* labels bottom */
+  /* FIX #6: генерируем метки оси X на клиенте (сервер не отдаёт label) */
   ctx.fillStyle = c_mut; ctx.font = "10px JetBrains Mono";
   const step = Math.ceil(buckets.length / 8);
+  const nowMs = Date.now();
   buckets.forEach((b, i) => {
-    if (i % step === 0 && b.label) ctx.fillText(b.label, X(i) - 14, H - 6);
+    if (i % step === 0) {
+      const h = new Date(nowMs - (buckets.length - 1 - i) * 3600e3);
+      const label = h.getHours().toString().padStart(2, "0") + ":00";
+      ctx.fillText(label, X(i) - 14, H - 6);
+    }
   });
 
   const peak = Math.max(0, ...buckets.map(b => b.online || 0));
