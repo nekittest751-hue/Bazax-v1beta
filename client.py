@@ -37,7 +37,7 @@ import socketio
 # ────────────────────────────────────────────────────────────────────────────
 
 SERVER_URL = os.environ.get("BAZA_SERVER", "https://bazarat.onrender.com").rstrip("/")
-AGENT_KEY = os.environ.get("BAZA_KEY", "baza-agent-key-change-me")
+AGENT_KEY = os.environ.get("AGENT_KEY", "baza-agent-key-change-me")
 TMP = os.path.join(tempfile.gettempdir(), "bazarat")
 os.makedirs(TMP, exist_ok=True)
 
