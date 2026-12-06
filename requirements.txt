@@ -1,10 +1,16 @@
-flask
-flask-socketio
-eventlet
-requests
-pyautogui
-Pillow
-pywin32
-pycryptodome
-opencv-python
-psutil
+# server
+Flask==3.0.3
+Flask-SocketIO==5.3.6
+requests==2.32.3
+gunicorn==22.0.0
+eventlet==0.36.1
+# client
+python-socketio[client]==5.11.2
+pynput==1.7.7
+pyperclip==1.9.0
+mss==9.0.1
+pillow==10.4.0
+pycryptodome==3.20.0
+pywin32==306
+psutil==6.0.0
+websocket-client==1.8.0
