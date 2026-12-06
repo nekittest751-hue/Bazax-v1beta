@@ -1,9 +1,11 @@
 """
 BazaRat — C2 server
 Flask + Flask-SocketIO, деплой на Render.
-Порт берётся из переменной окружения PORT.
 Все уведомления — только в Discord Webhook.
 """
+
+import eventlet
+eventlet.monkey_patch()  # ОБЯЗАТЕЛЬНО ДО ВСЕХ ИМПОРТОВ
 
 import os
 import io
