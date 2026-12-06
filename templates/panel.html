@@ -34,12 +34,14 @@
   --glow-a: 0 0 24px color-mix(in srgb, var(--accent) 35%, transparent);
   --glow-ok: 0 0 14px color-mix(in srgb, var(--ok) 55%, transparent);
 
+  /* safe areas для мобильных */
   --safe-t: env(safe-area-inset-top, 0px);
   --safe-b: env(safe-area-inset-bottom, 0px);
   --safe-l: env(safe-area-inset-left, 0px);
   --safe-r: env(safe-area-inset-right, 0px);
 }
 
+/* ТЕМЫ */
 [data-theme="amoled"] {
   --bg:#000; --bg2:#0a0a0a; --panel:rgba(255,255,255,.045);
   --stroke:rgba(255,255,255,.12); --accent:#e2e8f0; --accent2:#94a3b8; --text:#fff;
@@ -71,6 +73,7 @@ body {
     radial-gradient(ellipse 700px 500px at 85% 110%, color-mix(in srgb, var(--accent2) 14%, transparent), transparent 60%),
     var(--bg);
   transition: background .6s ease;
+  /* safe area padding */
   padding-top: var(--safe-t);
   padding-bottom: var(--safe-b);
   padding-left: var(--safe-l);
@@ -443,6 +446,9 @@ main {
 .grid2 { display:grid; grid-template-columns:repeat(auto-fill, minmax(155px,1fr)); gap:8px; }
 .section-title { font-family:'Syne',sans-serif; font-size:14.5px; font-weight:700; margin-bottom:4px; color:var(--text); }
 
+/* ═══════════════════════════════ SYSTEM ═══════════════════════════════ */
+.sys-section { display:flex; flex-direction:column; gap:8px; }
+
 /* ═══════════════════════════════ LIGHTBOX ═══════════════════════════════ */
 #lightbox { position:fixed; inset:0; background:rgba(0,0,0,.96); display:none; place-items:center; z-index:1000; padding:20px; cursor:zoom-out; backdrop-filter:blur(12px); }
 #lightbox.on { display:grid; }
@@ -567,12 +573,14 @@ main {
 
   <!-- MAIN -->
   <main>
+    <!-- Topbar -->
     <header class="topbar glass">
       <div style="min-width:0; flex:1;">
         <div id="curName">Устройство не выбрано</div>
         <div id="curMeta">—</div>
       </div>
 
+      <!-- Device status pill -->
       <div class="dev-status-pill" id="statusPill" style="display:none;">
         <span class="stDot" id="pillDot"></span>
         <span id="pillOS" style="max-width:100px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">—</span>
@@ -586,6 +594,7 @@ main {
       <span id="activeLabel" style="font-size:12px; color:var(--muted);">🖥️ Экран</span>
     </header>
 
+    <!-- Content -->
     <div id="content" class="glass">
 
       <!-- REMOTE -->
@@ -894,9 +903,18 @@ function boot() {
   document.getElementById("app").classList.add("on");
   setTheme(localStorage.getItem("br_theme") || "classic");
 
+  /* FIX: закрываем старый сокет перед созданием нового */
+  if (sock) {
+    try { sock.disconnect(); } catch {}
+    sock = null;
+  }
+
   sock = io({ auth: { role: "panel", token } });
   sock.on("connect",        () => { toast("Соединение установлено", "ok"); loadAgents(); startPing(); });
-  sock.on("connect_error",  () => toast("Нет соединения", "err"));
+  sock.on("connect_error",  () => {
+    toast("Соединение потеряно, переподключение…", "warn");
+    setTimeout(() => { if (!sock.connected) location.reload(); }, 5000);
+  });
   sock.on("agents_changed", loadAgents);
   sock.on("toast",          d => toast(d.text, d.level));
   sock.on("log",            d => { if (current && d.hwid === current) addLog(d.text, d.level, d.ts); });
@@ -929,7 +947,7 @@ function startPing() {
 }
 function updatePingUI() {
   if (!lastPongRecv) return;
-  const ms = Math.max(0, lastPongRecv - lastPingSent);  /* FIX #2 */
+  const ms = Math.max(0, lastPongRecv - lastPingSent);
   const fill = document.getElementById("pingFill");
   const valEl = document.getElementById("pingVal");
   if (!fill || !valEl) return;
@@ -1160,6 +1178,7 @@ async function fsUpload() {
   const fd = new FormData(); fd.append("file", f);
   try {
     const r = await fetch("/api/stage", { method: "POST", headers: { "X-Token": token }, body: fd });
+    if (r.status === 401) return logout();
     const j = await r.json();
     if (!j.ok) { toast("Ошибка стейджинга", "err"); return; }
     cmd("file:upload", { url: j.url, dir: fsCwd || "%TEMP%", name: f.name });
@@ -1230,6 +1249,7 @@ async function sendChatFile(e) {
   const fd = new FormData(); fd.append("file", f);
   try {
     const r = await fetch("/api/stage", { method: "POST", headers: { "X-Token": token }, body: fd });
+    if (r.status === 401) return logout();
     const j = await r.json();
     if (!j.ok) { toast("Ошибка стейджинга", "err"); return; }
     cmd("chat:file", { url: j.url, name: f.name });
@@ -1278,6 +1298,7 @@ async function dumpAll() {
   toast("Собираю дамп…", "info");
   try {
     const r = await fetch(`/api/dump/${encodeURIComponent(current)}`, { method: "POST", headers: { "X-Token": token } });
+    if (r.status === 401) return logout();
     const j = await r.json();
     toast(j.ok ? "Дамп отправлен в Discord" : (j.error || "Ошибка"), j.ok ? "ok" : "err");
   } catch { toast("Ошибка сети", "err"); }
@@ -1285,6 +1306,7 @@ async function dumpAll() {
 async function webhookTest() {
   try {
     const r = await fetch("/api/webhooktest", { method: "POST", headers: { "X-Token": token } });
+    if (r.status === 401) return logout();
     const j = await r.json();
     toast(j.ok ? "Тест отправлен" : (j.error || "Ошибка"), j.ok ? "ok" : "err");
   } catch { toast("Ошибка сети", "err"); }
@@ -1296,6 +1318,7 @@ async function webhookTest() {
 async function loadStats() {
   try {
     const r = await fetch("/api/stats24h", { headers: { "X-Token": token } });
+    if (r.status === 401) return logout();
     const j = await r.json();
     if (j.ok) drawChart(j.buckets || []);
   } catch {}
@@ -1438,4 +1461,4 @@ document.querySelectorAll("#nav button[data-pane]").forEach(btn => {
 if (token) boot();
 </script>
 </body>
-</html>
+          </html>
